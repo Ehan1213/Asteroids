@@ -5,6 +5,9 @@ from logger import log_state # type: ignore
 
 def main():
     pygame.init()
+    Clock = pygame.time.Clock()
+    dt = 0
+    
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -18,6 +21,8 @@ def main():
             pass
         screen.fill("black")
         pygame.display.flip()
+        dt = Clock.tick(60) / 1000
+
 
 
 if __name__ == "__main__":
